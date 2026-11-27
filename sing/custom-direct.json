@@ -3,6 +3,8 @@
   "rules": [
     {
       "domain_suffix": [
+        "hub.oaifree.com",
+        "hub.wanai.de",
         "manfuz.co",
         "m-team.cc",
         "m-team.io",
