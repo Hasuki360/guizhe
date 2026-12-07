@@ -1,7 +1,9 @@
 payload:
-  # 自定义直连网站
+  # linux hub直连
   - DOMAIN-SUFFIX,hub.oaifree.com
   - DOMAIN-SUFFIX,hub.wanai.de
+  
+  # 模型下载直连
   - DOMAIN-SUFFIX,hf-mirror.com
   - DOMAIN-SUFFIX,xethub.hf.co
   
