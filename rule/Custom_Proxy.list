@@ -2,6 +2,9 @@
 DOMAIN-SUFFIX,shuzijumin.com
 DOMAIN-SUFFIX,hanime1.me
 
+# AI API 中转（zzzcoding，域名待解析，先按代理）
+DOMAIN-SUFFIX,zzzcoding.org
+
 # 色色
 DOMAIN-SUFFIX,cospuri.com
 DOMAIN-SUFFIX,fantia.jp
