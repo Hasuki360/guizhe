@@ -1,5 +1,4 @@
 payload:
-  - DOMAIN-SUFFIX,api666.zzzcoding.org
   # linux hub直连
   - DOMAIN-SUFFIX,hub.oaifree.com
   - DOMAIN-SUFFIX,hub.wanai.de
