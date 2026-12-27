@@ -9,7 +9,6 @@ payload:
   
   # 搜索 API 直连（magpie 搜索渠道）
   - DOMAIN-SUFFIX,api.keenable.ai
-  - DOMAIN-SUFFIX,api.tavily.com
   - DOMAIN-SUFFIX,api.anysearch.com
   - DOMAIN-SUFFIX,api.firecrawl.dev
 
