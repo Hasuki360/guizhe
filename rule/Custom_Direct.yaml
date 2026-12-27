@@ -7,6 +7,12 @@ payload:
   - DOMAIN-SUFFIX,hf-mirror.com
   - DOMAIN-SUFFIX,xethub.hf.co
   
+  # 搜索 API 直连（magpie 搜索渠道）
+  - DOMAIN-SUFFIX,api.keenable.ai
+  - DOMAIN-SUFFIX,api.tavily.com
+  - DOMAIN-SUFFIX,api.anysearch.com
+  - DOMAIN-SUFFIX,api.firecrawl.dev
+
   # M-Team (馒头 PT) 专属直连
   - DOMAIN-KEYWORD,m-team
   - DOMAIN-SUFFIX,manfuz.co
