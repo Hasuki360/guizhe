@@ -6,6 +6,9 @@ payload:
   # AI API 中转（zzzcoding，域名待解析，先按代理）
   - DOMAIN-SUFFIX,zzzcoding.org
   
+  # 搜索 API（直连不稳，走代理）
+  - DOMAIN-SUFFIX,api.tavily.com
+
   # 色色
   - DOMAIN-SUFFIX,cospuri.com
   - DOMAIN-SUFFIX,fantia.jp

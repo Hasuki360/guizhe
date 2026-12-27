@@ -3,6 +3,9 @@ payload:
   - DOMAIN-SUFFIX,hub.oaifree.com
   - DOMAIN-SUFFIX,hub.wanai.de
   
+  # 规则拉取加速直连
+  - DOMAIN-SUFFIX,gh-proxy.com
+
   # 模型下载直连
   - DOMAIN-SUFFIX,hf-mirror.com
   - DOMAIN-SUFFIX,xethub.hf.co
