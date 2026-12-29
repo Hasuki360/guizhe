@@ -17,6 +17,7 @@
         "steamcdn-a.akamaihd.net",
         "cm.steampowered.com",
         "steamserver.net",
+        "pikpakdrive.com",
         "090227.xyz",
         "131497.xyz",
         "226278.xyz",
@@ -63,7 +64,9 @@
     },
     {
       "domain_keyword": [
-        "m-team"
+        "m-team",
+        "dl-a10b-",
+        "dl-z01a-"
       ]
     },
     {
