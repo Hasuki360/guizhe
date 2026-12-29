@@ -50,6 +50,11 @@ IP-CIDR,208.64.200.0/22,no-resolve
 IP-CIDR,208.78.164.0/22,no-resolve
 IP-CIDR,205.185.194.0/24,no-resolve
 
+# PikPak 下载直链直连（API 走代理，见 Custom_Proxy）
+DOMAIN-KEYWORD,dl-a10b-
+DOMAIN-KEYWORD,dl-z01a-
+DOMAIN-SUFFIX,pikpakdrive.com
+
 # >>> sublink 节点直连（自动生成）>>>
 DOMAIN-SUFFIX,090227.xyz
 DOMAIN-SUFFIX,131497.xyz

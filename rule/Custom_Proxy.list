@@ -23,3 +23,7 @@ DOMAIN-SUFFIX,zmpt.cc
 
 # 特摄 / 影视资源
 DOMAIN-SUFFIX,tapecontent.net
+
+# PikPak API/登录（下载直链走 Custom_Direct）
+DOMAIN-SUFFIX,mypikpak.com
+DOMAIN-SUFFIX,mypikpak.net
