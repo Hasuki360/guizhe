@@ -5,3 +5,5 @@ sing/**           text eol=lf
 rule/BT.yaml      text eol=lf
 rule/BT.list      text eol=lf
 trackers/**       text eol=lf
+rule/AI.yaml      text eol=lf
+rule/AI.list      text eol=lf
