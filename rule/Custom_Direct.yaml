@@ -55,6 +55,13 @@ payload:
   - DOMAIN-KEYWORD,dl-a10b-
   - DOMAIN-KEYWORD,dl-z01a-
 
+  # 漏网之鱼归类：系统/直连域名（出处已核实）
+  - DOMAIN-SUFFIX,digicert.com
+  - DOMAIN-SUFFIX,immersivetranslate.com
+  - DOMAIN-SUFFIX,ldstatic.com
+  - DOMAIN-SUFFIX,nel.cloudflare.com
+  - DOMAIN-SUFFIX,miyazono-kaori.com
+
   # >>> sublink 节点直连（自动生成）>>>
   - DOMAIN-SUFFIX,090227.xyz
   - DOMAIN-SUFFIX,131497.xyz

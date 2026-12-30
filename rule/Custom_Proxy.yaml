@@ -32,3 +32,9 @@ payload:
   - DOMAIN-SUFFIX,pikpakdrive.com
   - DOMAIN-SUFFIX,pikpak.io
   - DOMAIN-SUFFIX,pickpackapp.com
+
+  # 漏网之鱼归类：保持代理（出处已核实）
+  - DOMAIN-SUFFIX,challenges.cloudflare.com
+  - DOMAIN-SUFFIX,teleapi.top
+  - DOMAIN-SUFFIX,tohno-0.top
+  - DOMAIN-SUFFIX,adblockplus.org
