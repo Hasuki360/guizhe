@@ -25,11 +25,15 @@ payload:
   - DOMAIN-KEYWORD,dl-a10b-
   - DOMAIN-KEYWORD,dl-z01a-
 
-  # 漏网之鱼归类：系统/直连域名（出处已核实）
+  # DigiCert 证书校验（OCSP/CRL）
   - DOMAIN-SUFFIX,digicert.com
+  # 沉浸式翻译
   - DOMAIN-SUFFIX,immersivetranslate.com
+  # LINUX DO 论坛静态资源
   - DOMAIN-SUFFIX,ldstatic.com
+  # Cloudflare 网络错误日志（NEL）
   - DOMAIN-SUFFIX,nel.cloudflare.com
+  # 代理节点服务器（VLESS）
   - DOMAIN-SUFFIX,miyazono-kaori.com
 
   # Steam 下载节点 CDN 地址

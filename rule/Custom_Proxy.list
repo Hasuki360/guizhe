@@ -32,8 +32,11 @@ DOMAIN-SUFFIX,pikpakdrive.com
 DOMAIN-SUFFIX,pikpak.io
 DOMAIN-SUFFIX,pickpackapp.com
 
-# 漏网之鱼归类：保持代理（出处已核实）
+# Cloudflare Turnstile 人机验证
 DOMAIN-SUFFIX,challenges.cloudflare.com
+# AI API 中转站（虾蹬验真）
 DOMAIN-SUFFIX,teleapi.top
+# 免费节点订阅地址
 DOMAIN-SUFFIX,tohno-0.top
+# Adblock Plus / EasyList 过滤规则
 DOMAIN-SUFFIX,adblockplus.org
