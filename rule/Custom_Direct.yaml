@@ -20,8 +20,17 @@ payload:
   - DOMAIN-SUFFIX,manfuz.co
   - DOMAIN-SUFFIX,m-team.cc
   - DOMAIN-SUFFIX,m-team.io
+  
+  # PikPak 下载直链直连（API 走代理，见 Custom_Proxy）
+  - DOMAIN-KEYWORD,dl-a10b-
+  - DOMAIN-KEYWORD,dl-z01a-
 
-  # 原版追加
+  # 漏网之鱼归类：系统/直连域名（出处已核实）
+  - DOMAIN-SUFFIX,digicert.com
+  - DOMAIN-SUFFIX,immersivetranslate.com
+  - DOMAIN-SUFFIX,ldstatic.com
+  - DOMAIN-SUFFIX,nel.cloudflare.com
+  - DOMAIN-SUFFIX,miyazono-kaori.com
 
   # Steam 下载节点 CDN 地址
   - DOMAIN-SUFFIX,steamcdn-a.akamaihd.net
@@ -50,18 +59,7 @@ payload:
   - IP-CIDR,208.64.200.0/22,no-resolve
   - IP-CIDR,208.78.164.0/22,no-resolve
   - IP-CIDR,205.185.194.0/24,no-resolve
-
-  # PikPak 下载直链直连（API 走代理，见 Custom_Proxy）
-  - DOMAIN-KEYWORD,dl-a10b-
-  - DOMAIN-KEYWORD,dl-z01a-
-
-  # 漏网之鱼归类：系统/直连域名（出处已核实）
-  - DOMAIN-SUFFIX,digicert.com
-  - DOMAIN-SUFFIX,immersivetranslate.com
-  - DOMAIN-SUFFIX,ldstatic.com
-  - DOMAIN-SUFFIX,nel.cloudflare.com
-  - DOMAIN-SUFFIX,miyazono-kaori.com
-
+  
   # >>> sublink 节点直连（自动生成）>>>
   - DOMAIN-SUFFIX,090227.xyz
   - DOMAIN-SUFFIX,131497.xyz
