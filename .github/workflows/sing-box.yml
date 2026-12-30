@@ -62,9 +62,16 @@ jobs:
       - name: 安装 sing-box 用于校验
         run: |
           set -euo pipefail
-          VER=$(curl -fsSL https://api.github.com/repos/SagerNet/sing-box/releases/latest | jq -r .tag_name)
+          # 不走 api.github.com（共享 runner IP 容易被匿名限流 403），从 releases/latest 跳转取版本号
+          VER=$(curl -fsSI -o /dev/null -w '%{redirect_url}' https://github.com/SagerNet/sing-box/releases/latest | sed -n 's#.*/tag/##p' | tr -d '\r\n')
+          if [ -z "$VER" ]; then
+            echo "::error::无法获取 sing-box 最新版本号"
+            exit 1
+          fi
           NUM=${VER#v}
-          curl -fsSL -o /tmp/sb.tar.gz "https://github.com/SagerNet/sing-box/releases/download/${VER}/sing-box-${NUM}-linux-amd64.tar.gz"
+          URL="https://github.com/SagerNet/sing-box/releases/download/${VER}/sing-box-${NUM}-linux-amd64.tar.gz"
+          echo "下载 sing-box ${VER}: ${URL}"
+          curl -fsSL --retry 3 --retry-delay 3 -o /tmp/sb.tar.gz "$URL"
           tar -xzf /tmp/sb.tar.gz -C /tmp
           install -m 755 "/tmp/sing-box-${NUM}-linux-amd64/sing-box" /usr/local/bin/sing-box
           sing-box version
