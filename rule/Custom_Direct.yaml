@@ -15,7 +15,7 @@ payload:
   - DOMAIN-SUFFIX,api.anysearch.com
   - DOMAIN-SUFFIX,api.firecrawl.dev
 
-  # M-Team (馒头 PT) 专属直连
+  # M-Team (馒头 PT) 直连
   - DOMAIN-KEYWORD,m-team
   - DOMAIN-SUFFIX,manfuz.co
   - DOMAIN-SUFFIX,m-team.cc
