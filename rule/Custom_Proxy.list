@@ -27,3 +27,7 @@ DOMAIN-SUFFIX,tapecontent.net
 # PikPak API/登录（下载直链走 Custom_Direct）
 DOMAIN-SUFFIX,mypikpak.com
 DOMAIN-SUFFIX,mypikpak.net
+DOMAIN-SUFFIX,pikpak.me
+DOMAIN-SUFFIX,pikpakdrive.com
+DOMAIN-SUFFIX,pikpak.io
+DOMAIN-SUFFIX,pickpackapp.com

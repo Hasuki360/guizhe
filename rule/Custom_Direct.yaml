@@ -54,7 +54,6 @@ payload:
   # PikPak 下载直链直连（API 走代理，见 Custom_Proxy）
   - DOMAIN-KEYWORD,dl-a10b-
   - DOMAIN-KEYWORD,dl-z01a-
-  - DOMAIN-SUFFIX,pikpakdrive.com
 
   # >>> sublink 节点直连（自动生成）>>>
   - DOMAIN-SUFFIX,090227.xyz
