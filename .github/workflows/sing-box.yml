@@ -46,6 +46,7 @@ jobs:
           python3 scripts/clash2sing.py rule/Custom_Direct.yaml         sing/custom-direct.json        --name Custom_Direct
           python3 scripts/clash2sing.py rule/Custom_Proxy.yaml          sing/custom-proxy.json         --name Custom_Proxy
           python3 scripts/clash2sing.py rule/Custom_Proxy_Premium.yaml sing/custom-proxy-premium.json --name Custom_Proxy_Premium
+          python3 scripts/clash2sing.py rule/BT.yaml                   sing/bt.json                   --name BT
 
       - name: 转换第三方补全（社区无 sing-box 版）
         run: |

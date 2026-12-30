@@ -2,3 +2,6 @@
 scripts/**        text eol=lf
 .github/**        text eol=lf
 sing/**           text eol=lf
+rule/BT.yaml      text eol=lf
+rule/BT.list      text eol=lf
+trackers/**       text eol=lf
