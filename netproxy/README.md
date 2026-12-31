@@ -6,14 +6,14 @@
 
 1. 在 NetProxy「资源」页添加订阅：SublinkPro 的 mihomo 订阅（`client=mihomo`），只导入节点。
 2. 「设置 → 高级配置 → 内核配置 → 完整配置」导入本目录 `config.json` 并保存。
-3. 仪表盘启动服务，模式选 `Rule`。
+3. 仪表盘启动服务；默认出站模式已设为 `Proxy`（全局代理），需要按规则分流时可在仪表盘切回 `Rule`。
 
 ## 映射说明
 
-- 手机 19 个 Mihomo 策略组映射为 20 个 sing-box outbounds：
+- 手机 19 个 Mihomo 策略组映射为 19 个 sing-box outbounds：
   - `节点选择` → `Proxy`
   - `广告` 组不单独建，广告规则直接 `reject`
-  - 手机 `故障转移`（Mihomo fallback）已去掉，原来引用它的默认项和成员统一改用 `Auto`（urltest，全节点自动测速选择）
+  - 手机 `故障转移`（Mihomo fallback）和 `Auto` 组已去掉；相关默认项和成员改为指向 `甲骨文自动选择` 或 `Proxy`；默认出站模式设为 `Proxy`（全局代理）
   - 其余 select / url-test 对应 `selector` / `urltest`，`filter` → `include`，`exclude-filter` → `exclude`
 - 手机 46 条规则映射为 50 条 `route.rules`（含 NetProxy 必需的模式、sniff、DNS 劫持、resolve 规则；`MATCH` → `route.final = 漏网之鱼`）
 - DNS 使用 NetProxy 默认的 `dns-direct` / `dns-proxy`，`strategy` 设为 `prefer_ipv4`（对应手机 `ipv6: true`）

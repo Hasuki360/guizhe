@@ -12,7 +12,8 @@
     },
     "clash_api": {
       "external_controller": "127.0.0.1:9092",
-      "secret": "NETPROXY"
+      "secret": "NETPROXY",
+      "default_mode": "Proxy"
     }
   },
   "services": [
@@ -173,7 +174,6 @@
       "type": "selector",
       "tag": "Proxy",
       "outbounds": [
-        "Auto",
         "甲骨文自动选择",
         "2元自动选择",
         "免费自动选择",
@@ -181,7 +181,7 @@
         "Zod美国自动选择",
         "direct"
       ],
-      "default": "Auto",
+      "default": "甲骨文自动选择",
       "use_all_providers": true
     },
     {
@@ -213,7 +213,6 @@
       "tag": "EXhentai",
       "outbounds": [
         "direct",
-        "Auto",
         "Proxy"
       ],
       "default": "direct",
@@ -234,10 +233,9 @@
       "type": "selector",
       "tag": "TikTok",
       "outbounds": [
-        "Auto",
         "Proxy"
       ],
-      "default": "Auto",
+      "default": "Proxy",
       "use_all_providers": true,
       "exclude": "(?i)(^|[^0-9.])(1\\.2|1\\.5|2|2\\.0|10|10\\.0)(x|倍)"
     },
@@ -245,10 +243,9 @@
       "type": "selector",
       "tag": "谷歌商店",
       "outbounds": [
-        "Auto",
         "Proxy"
       ],
-      "default": "Auto",
+      "default": "Proxy",
       "use_all_providers": true,
       "exclude": "(?i)(^|[^0-9.])(1\\.2|1\\.5|2|2\\.0|10|10\\.0)(x|倍)"
     },
@@ -268,7 +265,6 @@
       "tag": "微软服务",
       "outbounds": [
         "direct",
-        "Auto",
         "Proxy"
       ],
       "default": "direct"
@@ -279,7 +275,6 @@
       "outbounds": [
         "Zod自动选择",
         "Proxy",
-        "Auto",
         "2元自动选择",
         "direct"
       ],
@@ -302,14 +297,13 @@
       "type": "selector",
       "tag": "漏网之鱼",
       "outbounds": [
-        "Auto",
         "甲骨文自动选择",
         "免费自动选择",
         "2元自动选择",
         "Proxy",
         "direct"
       ],
-      "default": "Auto",
+      "default": "甲骨文自动选择",
       "use_all_providers": true,
       "include": "(?i)免散"
     },
@@ -374,14 +368,6 @@
       "url": "http://www.gstatic.com/generate_204",
       "interval": "10m50s",
       "tolerance": 40
-    },
-    {
-      "type": "urltest",
-      "tag": "Auto",
-      "outbounds": [
-        "block"
-      ],
-      "use_all_providers": true
     },
     {
       "type": "direct",
