@@ -115,6 +115,7 @@
         "rule_set": [
           "dns-custom-direct",
           "dns-hasuki",
+          "geosite/googlefcm",
           "geosite/private",
           "geosite/microsoft",
           "geosite/category-cryptocurrency",
@@ -467,6 +468,7 @@
           "geosite/google",
           "geosite/google-cn",
           "geosite/google-play",
+          "geosite/googlefcm",
           "geosite/icloud",
           "geosite/microsoft",
           "geosite/oracle",
@@ -487,7 +489,7 @@
         "type": "remote",
         "tag": "Ads_AWAvenue",
         "format": "source",
-        "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json",
         "initial_path": "./rules/remote/Ads_AWAvenue.json",
         "update_interval": "24h"
       },

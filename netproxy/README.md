@@ -30,7 +30,7 @@
 
 现成 sing-box 版本（不自己转）：
 
-- MetaCubeX `meta-rules-dat` sing 分支 geosite SRS：pixiv、telegram、twitter、discord、github、tiktok、google、youtube、bing、microsoft、steam、category-cryptocurrency（替代 blackmatrix7 加密货币）、whatsapp、google-play、private、oracle、gfw、cn、apple、icloud、apple@cn、steam@cn、category-game-platforms-download、category-ai-!cn、google-cn、category-ads-all
+- MetaCubeX `meta-rules-dat` sing 分支 geosite SRS：pixiv、telegram、twitter、discord、github、tiktok、google、youtube、bing、microsoft、steam、category-cryptocurrency（替代 blackmatrix7 加密货币）、whatsapp、google-play、private、oracle、gfw、cn、apple、icloud、apple@cn、steam@cn、category-game-platforms-download、category-ai-!cn、google-cn、category-ads-all、googlefcm
 - MetaCubeX geoip SRS：geoip/cn
 - AWAvenue 官方 `AWAvenue-Ads-Rule-Singbox.json`（替代秋风广告规则）
 
