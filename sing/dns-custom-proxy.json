@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain_suffix": [
+        "shuzijumin.com",
+        "hanime1.me",
+        "zzzcoding.org",
+        "api.tavily.com",
+        "cospuri.com",
+        "fantia.jp",
+        "zodacc.com",
+        "kitty.fo",
+        "rousi.pro",
+        "btschool.club",
+        "zmpt.cc",
+        "tapecontent.net",
+        "mypikpak.com",
+        "mypikpak.net",
+        "pikpak.me",
+        "pikpakdrive.com",
+        "pikpak.io",
+        "pickpackapp.com",
+        "challenges.cloudflare.com",
+        "teleapi.top",
+        "tohno-0.top",
+        "adblockplus.org"
+      ]
+    }
+  ]
+}

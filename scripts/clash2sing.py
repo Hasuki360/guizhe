@@ -127,7 +127,7 @@ def normalise(kind: str, value: str) -> str:
     return value
 
 
-def convert(text: str, name: str = "", skip_unsupported: bool = False) -> dict:
+def convert(text: str, name: str = "", skip_unsupported: bool = False, domains_only: bool = False) -> dict:
     buckets: dict[str, list] = {f: [] for f in FIELD_ORDER}
     seen: dict[str, set] = {f: set() for f in FIELD_ORDER}
     errors: list[str] = []
@@ -148,6 +148,8 @@ def convert(text: str, name: str = "", skip_unsupported: bool = False) -> dict:
         field = TYPE_MAP.get(raw_kind)
         if field is None:
             errors.append(f"第 {lineno} 行: 未知规则类型 {raw_kind!r}")
+            continue
+        if domains_only and not field.startswith("domain"):
             continue
         if len(parts) < 2 or not parts[1]:
             errors.append(f"第 {lineno} 行: {raw_kind} 缺少匹配值")
@@ -184,6 +186,7 @@ def main() -> int:
     ap.add_argument("out", help="输出 JSON 路径")
     ap.add_argument("--name", default="", help="规则集名称，仅用于日志")
     ap.add_argument("--skip-unsupported", action="store_true", help="跳过 sing-box 不支持的规则类型并打印警告")
+    ap.add_argument("--domains-only", action="store_true", help="只保留域名类规则（用于 DNS 规则集，避免引用含 ip_cidr 的混合规则集）")
     args = ap.parse_args()
 
     label = args.name or args.src
@@ -194,7 +197,7 @@ def main() -> int:
         return 1
 
     try:
-        doc = convert(text, label, skip_unsupported=args.skip_unsupported)
+        doc = convert(text, label, skip_unsupported=args.skip_unsupported, domains_only=args.domains_only)
     except ConvertError as exc:
         print(f"[错误] {label} 转换失败:\n{exc}", file=sys.stderr)
         return 1

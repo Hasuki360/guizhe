@@ -48,6 +48,12 @@ jobs:
           python3 scripts/clash2sing.py rule/Custom_Proxy_Premium.yaml sing/custom-proxy-premium.json --name Custom_Proxy_Premium
           python3 scripts/clash2sing.py rule/BT.yaml                   sing/bt.json                   --name BT
           python3 scripts/clash2sing.py rule/AI.yaml                   sing/ai.json                   --name AI --skip-unsupported
+          # DNS 规则只允许纯域名规则集：另生成去掉 ip_cidr 的版本
+          python3 scripts/clash2sing.py rule/hasuki.yaml                sing/dns-hasuki.json               --name hasuki --domains-only
+          python3 scripts/clash2sing.py rule/Custom_Direct.yaml         sing/dns-custom-direct.json        --name Custom_Direct --domains-only
+          python3 scripts/clash2sing.py rule/Custom_Proxy.yaml          sing/dns-custom-proxy.json         --name Custom_Proxy --domains-only
+          python3 scripts/clash2sing.py rule/Custom_Proxy_Premium.yaml sing/dns-custom-proxy-premium.json --name Custom_Proxy_Premium --domains-only
+          python3 scripts/clash2sing.py rule/AI.yaml                   sing/dns-ai.json                   --name AI --skip-unsupported --domains-only
 
       - name: 转换第三方补全（社区无 sing-box 版）
         run: |
@@ -56,6 +62,8 @@ jobs:
           # 上游拉取失败时保留已有产物并给出警告，不让每日任务因为上游抖动而红掉
           python3 scripts/clash2sing.py "$EHGAL" sing/ehgallery.json --name EHGallery \
             || echo "::warning file=sing/ehgallery.json::EHGallery 上游拉取失败，保留现有产物"
+          python3 scripts/clash2sing.py "$EHGAL" sing/dns-ehgallery.json --name EHGallery --domains-only \
+            || echo "::warning file=sing/dns-ehgallery.json::EHGallery 上游拉取失败，保留现有产物"
 
       - name: 安装 sing-box 用于校验
         run: |

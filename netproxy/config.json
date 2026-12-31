@@ -107,14 +107,14 @@
         "server": "dns-direct"
       },
       {
-        "rule_set": "Ads_AWAvenue",
+        "rule_set": "geosite/category-ads-all",
         "action": "reject",
         "no_drop": true
       },
       {
         "rule_set": [
-          "guizhe-direct",
-          "guizhe-hasuki",
+          "dns-custom-direct",
+          "dns-hasuki",
           "geosite/private",
           "geosite/microsoft",
           "geosite/category-cryptocurrency",
@@ -132,10 +132,10 @@
       },
       {
         "rule_set": [
-          "guizhe-proxy",
-          "guizhe-premium",
-          "guizhe-ai",
-          "ehgallery",
+          "dns-custom-proxy",
+          "dns-custom-proxy-premium",
+          "dns-ai",
+          "dns-ehgallery",
           "geosite/pixiv",
           "geosite/telegram",
           "geosite/twitter",
@@ -456,6 +456,7 @@
           "geosite/apple-cn",
           "geosite/apple@cn",
           "geosite/bing",
+          "geosite/category-ads-all",
           "geosite/category-ai-!cn",
           "geosite/category-cryptocurrency",
           "geosite/category-game-platforms-download",
@@ -488,6 +489,48 @@
         "format": "source",
         "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json",
         "initial_path": "./rules/remote/Ads_AWAvenue.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "dns-hasuki",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Hasuki360/guizhe/refs/heads/main/sing/dns-hasuki.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "dns-custom-direct",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Hasuki360/guizhe/refs/heads/main/sing/dns-custom-direct.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "dns-custom-proxy",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Hasuki360/guizhe/refs/heads/main/sing/dns-custom-proxy.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "dns-custom-proxy-premium",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Hasuki360/guizhe/refs/heads/main/sing/dns-custom-proxy-premium.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "dns-ai",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Hasuki360/guizhe/refs/heads/main/sing/dns-ai.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "dns-ehgallery",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Hasuki360/guizhe/refs/heads/main/sing/dns-ehgallery.json",
         "update_interval": "24h"
       }
     ],
