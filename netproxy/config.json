@@ -1,0 +1,808 @@
+{
+  "$schema": "https://raw.githubusercontent.com/reF1nd/sing-box/v1.15.0-beta.6-reF1nd.1/docs/schema.json",
+  "log": {
+    "level": "warn",
+    "timestamp": true
+  },
+  "experimental": {
+    "urltest_unified_delay": true,
+    "cache_file": {
+      "enabled": true,
+      "path": "../../data/singbox/cache.db"
+    },
+    "clash_api": {
+      "external_controller": "127.0.0.1:9092",
+      "secret": "NETPROXY"
+    }
+  },
+  "services": [
+    {
+      "type": "api",
+      "listen": "127.0.0.1",
+      "listen_port": 9091,
+      "secret": "NETPROXY"
+    }
+  ],
+  "http_clients": [
+    {
+      "tag": "s-download",
+      "detour": "Proxy"
+    }
+  ],
+  "dns": {
+    "servers": [
+      {
+        "tag": "dns-proxy",
+        "type": "group",
+        "servers": [
+          "cloudflare",
+          "google"
+        ]
+      },
+      {
+        "tag": "dns-direct",
+        "type": "group",
+        "servers": [
+          "ali",
+          "tencent"
+        ]
+      },
+      {
+        "type": "hosts",
+        "tag": "hosts",
+        "predefined": {
+          "doh.pub": [
+            "120.53.53.53",
+            "1.12.12.12"
+          ],
+          "cloudflare-dns.com": [
+            "1.1.1.1",
+            "1.0.0.1"
+          ],
+          "dns.google": [
+            "8.8.8.8",
+            "8.8.4.4"
+          ],
+          "dns.alidns.com": [
+            "223.5.5.5",
+            "223.6.6.6"
+          ]
+        }
+      },
+      {
+        "tag": "cloudflare",
+        "type": "https",
+        "server": "cloudflare-dns.com",
+        "domain_resolver": "hosts",
+        "detour": "Proxy"
+      },
+      {
+        "tag": "google",
+        "type": "https",
+        "server": "dns.google",
+        "domain_resolver": "hosts",
+        "detour": "Proxy"
+      },
+      {
+        "tag": "ali",
+        "type": "https",
+        "server": "dns.alidns.com",
+        "domain_resolver": "hosts"
+      },
+      {
+        "tag": "tencent",
+        "type": "https",
+        "server": "doh.pub",
+        "domain_resolver": "hosts"
+      }
+    ],
+    "rules": [
+      {
+        "clash_mode": "Proxy",
+        "action": "route",
+        "server": "dns-proxy"
+      },
+      {
+        "clash_mode": "Direct",
+        "action": "route",
+        "server": "dns-direct"
+      },
+      {
+        "rule_set": "Ads_AWAvenue",
+        "action": "reject",
+        "no_drop": true
+      },
+      {
+        "rule_set": [
+          "guizhe-direct",
+          "guizhe-hasuki",
+          "geosite/private",
+          "geosite/microsoft",
+          "geosite/category-cryptocurrency",
+          "geosite/cn",
+          "geosite/apple-cn",
+          "geosite/apple",
+          "geosite/icloud",
+          "geosite/steam@cn",
+          "geosite/category-game-platforms-download",
+          "geosite/oracle",
+          "geosite/google-cn"
+        ],
+        "action": "route",
+        "server": "dns-direct"
+      },
+      {
+        "rule_set": [
+          "guizhe-proxy",
+          "guizhe-premium",
+          "guizhe-ai",
+          "ehgallery",
+          "geosite/pixiv",
+          "geosite/telegram",
+          "geosite/twitter",
+          "geosite/discord",
+          "geosite/github",
+          "geosite/tiktok",
+          "geosite/youtube",
+          "geosite/google",
+          "geosite/bing",
+          "geosite/steam",
+          "geosite/whatsapp",
+          "geosite/google-play",
+          "geosite/gfw",
+          "geosite/category-ai-!cn"
+        ],
+        "action": "route",
+        "server": "dns-proxy"
+      }
+    ],
+    "final": "dns-proxy",
+    "optimistic": true,
+    "strategy": "prefer_ipv4"
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "127.0.0.1",
+      "listen_port": 7080
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "Proxy",
+      "outbounds": [
+        "故障转移",
+        "甲骨文自动选择",
+        "2元自动选择",
+        "免费自动选择",
+        "Zod自动选择",
+        "Zod美国自动选择",
+        "direct"
+      ],
+      "default": "故障转移",
+      "use_all_providers": true
+    },
+    {
+      "type": "selector",
+      "tag": "故障转移",
+      "outbounds": [
+        "甲骨文自动选择",
+        "2元自动选择",
+        "Zod自动选择"
+      ],
+      "default": "甲骨文自动选择"
+    },
+    {
+      "type": "selector",
+      "tag": "优质代理",
+      "outbounds": [
+        "Zod自动选择",
+        "Zod美国自动选择",
+        "2元自动选择",
+        "甲骨文自动选择"
+      ],
+      "default": "Zod自动选择",
+      "use_all_providers": true,
+      "exclude": "(?i)(^|[^0-9.])(1\\.2|1\\.5|2|2\\.0|10|10\\.0)(x|倍)"
+    },
+    {
+      "type": "selector",
+      "tag": "莲纪的网站",
+      "outbounds": [
+        "direct"
+      ],
+      "default": "direct",
+      "use_all_providers": true,
+      "include": "(?i)香港|香江|HK|HKG|Hong Kong|HongKong|🇭🇰|日本|东京|大阪|京都|名古屋|福冈|JP|JPN|Japan|🇯🇵|新加坡|狮城|SG|SGP|Singapore|🇸🇬|美国|西美|东美|洛杉矶|科罗纳|硅谷|纽约|西雅图|芝加哥|圣何塞|Verizon|US|USA|United States|America|🇺🇸",
+      "exclude": "(?i)(^|[^0-9.])(1\\.5|2|2\\.0|10|10\\.0)(x|倍)"
+    },
+    {
+      "type": "selector",
+      "tag": "EXhentai",
+      "outbounds": [
+        "direct",
+        "故障转移",
+        "Proxy"
+      ],
+      "default": "direct",
+      "use_all_providers": true,
+      "exclude": "(?i)(^|[^0-9.])(1\\.2|1\\.5|2|2\\.0|10|10\\.0)(x|倍)"
+    },
+    {
+      "type": "selector",
+      "tag": "AI",
+      "outbounds": [
+        "Zod美国自动选择"
+      ],
+      "default": "Zod美国自动选择",
+      "use_all_providers": true,
+      "exclude": "(?i)(^|[^0-9.])(1\\.2|1\\.5|2|2\\.0|10|10\\.0)(x|倍)"
+    },
+    {
+      "type": "selector",
+      "tag": "TikTok",
+      "outbounds": [
+        "故障转移",
+        "Proxy"
+      ],
+      "default": "故障转移",
+      "use_all_providers": true,
+      "exclude": "(?i)(^|[^0-9.])(1\\.2|1\\.5|2|2\\.0|10|10\\.0)(x|倍)"
+    },
+    {
+      "type": "selector",
+      "tag": "谷歌商店",
+      "outbounds": [
+        "故障转移",
+        "Proxy"
+      ],
+      "default": "故障转移",
+      "use_all_providers": true,
+      "exclude": "(?i)(^|[^0-9.])(1\\.2|1\\.5|2|2\\.0|10|10\\.0)(x|倍)"
+    },
+    {
+      "type": "selector",
+      "tag": "谷歌",
+      "outbounds": [
+        "Zod美国自动选择",
+        "Proxy"
+      ],
+      "default": "Zod美国自动选择",
+      "use_all_providers": true,
+      "exclude": "(?i)(^|[^0-9.])(1\\.2|1\\.5|2|2\\.0|10|10\\.0)(x|倍)"
+    },
+    {
+      "type": "selector",
+      "tag": "微软服务",
+      "outbounds": [
+        "direct",
+        "故障转移",
+        "Proxy"
+      ],
+      "default": "direct"
+    },
+    {
+      "type": "selector",
+      "tag": "Steam",
+      "outbounds": [
+        "Zod自动选择",
+        "Proxy",
+        "故障转移",
+        "2元自动选择",
+        "direct"
+      ],
+      "default": "Zod自动选择"
+    },
+    {
+      "type": "urltest",
+      "tag": "加密货币",
+      "outbounds": [
+        "block"
+      ],
+      "use_all_providers": true,
+      "include": "(?i)新加坡|狮城|星加坡|星洲|SG|SGP|Singapore|🇸🇬",
+      "exclude": "(?i)((^|[^0-9.])(1\\.2|1\\.5|2|2\\.0|10|10\\.0)(x|倍)|2元)",
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "10m50s",
+      "tolerance": 40
+    },
+    {
+      "type": "selector",
+      "tag": "漏网之鱼",
+      "outbounds": [
+        "故障转移",
+        "甲骨文自动选择",
+        "免费自动选择",
+        "2元自动选择",
+        "Proxy",
+        "direct"
+      ],
+      "default": "故障转移",
+      "use_all_providers": true,
+      "include": "(?i)免散"
+    },
+    {
+      "type": "urltest",
+      "tag": "甲骨文自动选择",
+      "outbounds": [
+        "block"
+      ],
+      "use_all_providers": true,
+      "include": "(?i)免散",
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "5m",
+      "tolerance": 40
+    },
+    {
+      "type": "urltest",
+      "tag": "免费自动选择",
+      "outbounds": [
+        "block"
+      ],
+      "use_all_providers": true,
+      "include": "(?i)免家|免散|免订",
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "1m",
+      "tolerance": 20
+    },
+    {
+      "type": "urltest",
+      "tag": "2元自动选择",
+      "outbounds": [
+        "block"
+      ],
+      "use_all_providers": true,
+      "include": "(?i)2元",
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "2m",
+      "tolerance": 40
+    },
+    {
+      "type": "urltest",
+      "tag": "Zod自动选择",
+      "outbounds": [
+        "block"
+      ],
+      "use_all_providers": true,
+      "include": "(?i)^zod",
+      "exclude": "(?i)(^|[^0-9.])(1\\.2|1\\.5|2|2\\.0|10|10\\.0)(x|倍)",
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "10m50s",
+      "tolerance": 40
+    },
+    {
+      "type": "urltest",
+      "tag": "Zod美国自动选择",
+      "outbounds": [
+        "block"
+      ],
+      "use_all_providers": true,
+      "include": "(?i)^zod.*(美国|西美|东美|美西|美东|US|USA|United States|America|洛杉矶|Los Angeles|LA|科罗纳|Corona|硅谷|旧金山|西雅图|纽约|芝加哥|达拉斯|迈阿密|圣何塞|俄勒冈|弗吉尼亚|Verizon|🇺🇸)",
+      "exclude": "(?i)(^|[^0-9.])(1\\.2|1\\.5|2|2\\.0|10|10\\.0)(x|倍)",
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "10m50s",
+      "tolerance": 40
+    },
+    {
+      "type": "urltest",
+      "tag": "Auto",
+      "outbounds": [
+        "block"
+      ],
+      "use_all_providers": true
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ],
+  "route": {
+    "find_process": true,
+    "default_http_client": "s-download",
+    "default_domain_resolver": "dns-direct",
+    "rule_set": [
+      {
+        "type": "remote",
+        "tag": "guizhe-hasuki",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Hasuki360/guizhe/refs/heads/main/sing/hasuki.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "guizhe-direct",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Hasuki360/guizhe/refs/heads/main/sing/custom-direct.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "guizhe-proxy",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Hasuki360/guizhe/refs/heads/main/sing/custom-proxy.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "guizhe-premium",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Hasuki360/guizhe/refs/heads/main/sing/custom-proxy-premium.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "guizhe-ai",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Hasuki360/guizhe/refs/heads/main/sing/ai.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "ehgallery",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Hasuki360/guizhe/refs/heads/main/sing/ehgallery.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": [
+          "geoip/cn",
+          "geosite/apple",
+          "geosite/apple-cn",
+          "geosite/apple@cn",
+          "geosite/bing",
+          "geosite/category-ai-!cn",
+          "geosite/category-cryptocurrency",
+          "geosite/category-game-platforms-download",
+          "geosite/cn",
+          "geosite/discord",
+          "geosite/gfw",
+          "geosite/github",
+          "geosite/google",
+          "geosite/google-cn",
+          "geosite/google-play",
+          "geosite/icloud",
+          "geosite/microsoft",
+          "geosite/oracle",
+          "geosite/pixiv",
+          "geosite/private",
+          "geosite/steam",
+          "geosite/steam@cn",
+          "geosite/telegram",
+          "geosite/tiktok",
+          "geosite/twitter",
+          "geosite/whatsapp",
+          "geosite/youtube"
+        ],
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/{tag}.srs",
+        "initial_path": "./rules/remote/{tag}.srs"
+      },
+      {
+        "type": "remote",
+        "tag": "Ads_AWAvenue",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json",
+        "initial_path": "./rules/remote/Ads_AWAvenue.json",
+        "update_interval": "24h"
+      }
+    ],
+    "rules": [
+      {
+        "clash_mode": "Direct",
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "action": "sniff"
+      },
+      {
+        "type": "logical",
+        "mode": "or",
+        "rules": [
+          {
+            "port": 53
+          },
+          {
+            "protocol": "dns"
+          }
+        ],
+        "action": "hijack-dns"
+      },
+      {
+        "clash_mode": "Proxy",
+        "action": "route",
+        "outbound": "Proxy"
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "network": "udp"
+          },
+          {
+            "port": 443
+          },
+          {
+            "rule_set": "geosite/youtube"
+          }
+        ],
+        "action": "reject"
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "network": "udp"
+          },
+          {
+            "port": 443
+          },
+          {
+            "rule_set": "geosite/google"
+          }
+        ],
+        "action": "reject"
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "network": "udp"
+          },
+          {
+            "port": 443
+          },
+          {
+            "domain_suffix": [
+              "aicoin.com"
+            ]
+          }
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": "geosite/private",
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "ip_is_private": true,
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": "Ads_AWAvenue",
+        "action": "reject"
+      },
+      {
+        "rule_set": "geosite/oracle",
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "chat.z.ai"
+        ],
+        "action": "route",
+        "outbound": "Proxy"
+      },
+      {
+        "domain_suffix": [
+          "aicoin.com"
+        ],
+        "action": "route",
+        "outbound": "加密货币"
+      },
+      {
+        "rule_set": "guizhe-direct",
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": "guizhe-hasuki",
+        "action": "route",
+        "outbound": "莲纪的网站"
+      },
+      {
+        "rule_set": "guizhe-premium",
+        "action": "route",
+        "outbound": "优质代理"
+      },
+      {
+        "rule_set": "guizhe-proxy",
+        "action": "route",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "ehgallery",
+        "action": "route",
+        "outbound": "EXhentai"
+      },
+      {
+        "rule_set": "geosite/pixiv",
+        "action": "route",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "geosite/telegram",
+        "action": "route",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "geosite/twitter",
+        "action": "route",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "geosite/discord",
+        "action": "route",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "geosite/whatsapp",
+        "action": "route",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "guizhe-ai",
+        "action": "route",
+        "outbound": "AI"
+      },
+      {
+        "rule_set": "geosite/category-ai-!cn",
+        "action": "route",
+        "outbound": "AI"
+      },
+      {
+        "rule_set": "geosite/github",
+        "action": "route",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "geosite/youtube",
+        "action": "route",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "geosite/google-play",
+        "action": "route",
+        "outbound": "谷歌商店"
+      },
+      {
+        "rule_set": "geosite/google",
+        "action": "route",
+        "outbound": "谷歌"
+      },
+      {
+        "rule_set": "geosite/tiktok",
+        "action": "route",
+        "outbound": "TikTok"
+      },
+      {
+        "rule_set": "geosite/bing",
+        "action": "route",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "geosite/microsoft",
+        "action": "route",
+        "outbound": "微软服务"
+      },
+      {
+        "rule_set": "geosite/category-cryptocurrency",
+        "action": "route",
+        "outbound": "加密货币"
+      },
+      {
+        "rule_set": "geosite/steam@cn",
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": "geosite/category-game-platforms-download",
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "steamusercontent.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "steamcontent.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "steamstatic.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "cm.steampowered.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "live.wardogs.bulkhead.pragmaengine.com"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "firstlook.gg"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
+          "api.epicgames.dev"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": "geosite/steam",
+        "action": "route",
+        "outbound": "Steam"
+      },
+      {
+        "rule_set": "geosite/apple@cn",
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": "geosite/apple",
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": "geosite/icloud",
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": "geosite/gfw",
+        "action": "route",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "geosite/cn",
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "action": "resolve",
+        "route_only": true
+      },
+      {
+        "rule_set": "geoip/cn",
+        "action": "route",
+        "outbound": "direct"
+      }
+    ],
+    "auto_detect_interface": true,
+    "final": "漏网之鱼"
+  }
+}

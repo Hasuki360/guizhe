@@ -127,7 +127,7 @@ def normalise(kind: str, value: str) -> str:
     return value
 
 
-def convert(text: str, name: str = "") -> dict:
+def convert(text: str, name: str = "", skip_unsupported: bool = False) -> dict:
     buckets: dict[str, list] = {f: [] for f in FIELD_ORDER}
     seen: dict[str, set] = {f: set() for f in FIELD_ORDER}
     errors: list[str] = []
@@ -138,7 +138,11 @@ def convert(text: str, name: str = "") -> dict:
         raw_kind = parts[0].upper()
 
         if raw_kind in UNSUPPORTED:
-            errors.append(f"第 {lineno} 行: 不支持 {raw_kind} —— {UNSUPPORTED[raw_kind]}")
+            message = f"第 {lineno} 行: 不支持 {raw_kind} —— {UNSUPPORTED[raw_kind]}"
+            if skip_unsupported:
+                print(f"[跳过] {name} {message}", file=sys.stderr)
+            else:
+                errors.append(message)
             continue
 
         field = TYPE_MAP.get(raw_kind)
@@ -179,6 +183,7 @@ def main() -> int:
     ap.add_argument("src", help="输入文件路径或 http(s) URL")
     ap.add_argument("out", help="输出 JSON 路径")
     ap.add_argument("--name", default="", help="规则集名称，仅用于日志")
+    ap.add_argument("--skip-unsupported", action="store_true", help="跳过 sing-box 不支持的规则类型并打印警告")
     args = ap.parse_args()
 
     label = args.name or args.src
@@ -189,7 +194,7 @@ def main() -> int:
         return 1
 
     try:
-        doc = convert(text, label)
+        doc = convert(text, label, skip_unsupported=args.skip_unsupported)
     except ConvertError as exc:
         print(f"[错误] {label} 转换失败:\n{exc}", file=sys.stderr)
         return 1
