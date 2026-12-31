@@ -10,10 +10,10 @@
 
 ## 映射说明
 
-- 手机 19 个 Mihomo 策略组映射为 21 个 sing-box outbounds：
+- 手机 19 个 Mihomo 策略组映射为 20 个 sing-box outbounds：
   - `节点选择` → `Proxy`
   - `广告` 组不单独建，广告规则直接 `reject`
-  - `故障转移`（Mihomo fallback）用 `selector` 近似，默认 `甲骨文自动选择`
+  - 手机 `故障转移`（Mihomo fallback）已去掉，原来引用它的默认项和成员统一改用 `Auto`（urltest，全节点自动测速选择）
   - 其余 select / url-test 对应 `selector` / `urltest`，`filter` → `include`，`exclude-filter` → `exclude`
 - 手机 46 条规则映射为 50 条 `route.rules`（含 NetProxy 必需的模式、sniff、DNS 劫持、resolve 规则；`MATCH` → `route.final = 漏网之鱼`）
 - DNS 使用 NetProxy 默认的 `dns-direct` / `dns-proxy`，`strategy` 设为 `prefer_ipv4`（对应手机 `ipv6: true`）
