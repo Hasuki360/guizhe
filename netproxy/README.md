@@ -20,6 +20,7 @@
 - DNS 规则只引用纯域名规则集（`sing/dns-*.json`）；sing-box 1.15 不再允许 DNS 规则引用含 `ip_cidr` 的混合规则集，广告 DNS 拦截使用纯域名的 `geosite/category-ads-all`
 - `http_clients` 的 `s-download` 不设 `detour`，规则集下载走直连（gh-proxy 镜像），避免启动时依赖尚未就绪的代理出站
 - `Zod自动选择` / `Zod美国自动选择` 的 `include` 用 `(^|/)zod` 兼容 NetProxy 节点名前面的订阅前缀
+- 所有选择组都包含 5 个自动选择组：`甲骨文自动选择`、`免费自动选择`、`2元自动选择`、`Zod自动选择`、`Zod美国自动选择`
 
 ## 注意
 
