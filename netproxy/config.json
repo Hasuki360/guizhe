@@ -13,7 +13,7 @@
     "clash_api": {
       "external_controller": "127.0.0.1:9092",
       "secret": "NETPROXY",
-      "default_mode": "Proxy"
+      "default_mode": "Rule"
     }
   },
   "services": [
@@ -303,7 +303,7 @@
         "Proxy",
         "direct"
       ],
-      "default": "甲骨文自动选择",
+      "default": "Proxy",
       "use_all_providers": true,
       "include": "(?i)免散"
     },
