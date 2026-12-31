@@ -189,10 +189,7 @@
       "tag": "优质代理",
       "outbounds": [
         "Zod自动选择",
-        "Zod美国自动选择",
-        "2元自动选择",
-        "甲骨文自动选择",
-        "免费自动选择"
+        "Zod美国自动选择"
       ],
       "default": "Zod自动选择",
       "use_all_providers": true,
@@ -203,11 +200,7 @@
       "tag": "莲纪的网站",
       "outbounds": [
         "direct",
-        "甲骨文自动选择",
-        "免费自动选择",
-        "2元自动选择",
-        "Zod自动选择",
-        "Zod美国自动选择"
+        "甲骨文自动选择"
       ],
       "default": "direct",
       "use_all_providers": true,
@@ -218,15 +211,13 @@
       "type": "selector",
       "tag": "EXhentai",
       "outbounds": [
+        "Proxy",              
+        "甲骨文自动选择",        
         "direct",
-        "Proxy",
-        "甲骨文自动选择",
         "免费自动选择",
-        "2元自动选择",
-        "Zod自动选择",
-        "Zod美国自动选择"
+        "2元自动选择"
       ],
-      "default": "direct",
+      "default": "Proxy",
       "use_all_providers": true,
       "exclude": "(?i)(^|[^0-9.])(1\\.2|1\\.5|2|2\\.0|10|10\\.0)(x|倍)"
     },
@@ -235,9 +226,6 @@
       "tag": "AI",
       "outbounds": [
         "Zod美国自动选择",
-        "甲骨文自动选择",
-        "免费自动选择",
-        "2元自动选择",
         "Zod自动选择"
       ],
       "default": "Zod美国自动选择",
@@ -251,9 +239,7 @@
         "Proxy",
         "甲骨文自动选择",
         "免费自动选择",
-        "2元自动选择",
-        "Zod自动选择",
-        "Zod美国自动选择"
+        "2元自动选择"
       ],
       "default": "Proxy",
       "use_all_providers": true,
@@ -266,9 +252,7 @@
         "Proxy",
         "甲骨文自动选择",
         "免费自动选择",
-        "2元自动选择",
-        "Zod自动选择",
-        "Zod美国自动选择"
+        "2元自动选择"
       ],
       "default": "Proxy",
       "use_all_providers": true,
@@ -281,8 +265,6 @@
         "Zod美国自动选择",
         "Proxy",
         "甲骨文自动选择",
-        "免费自动选择",
-        "2元自动选择",
         "Zod自动选择"
       ],
       "default": "Zod美国自动选择",
@@ -297,9 +279,7 @@
         "Proxy",
         "甲骨文自动选择",
         "免费自动选择",
-        "2元自动选择",
-        "Zod自动选择",
-        "Zod美国自动选择"
+        "2元自动选择"
       ],
       "default": "direct"
     },
@@ -309,11 +289,8 @@
       "outbounds": [
         "Zod自动选择",
         "Proxy",
-        "2元自动选择",
         "direct",
-        "甲骨文自动选择",
-        "免费自动选择",
-        "Zod美国自动选择"
+        "甲骨文自动选择"
       ],
       "default": "Zod自动选择"
     },
@@ -338,9 +315,7 @@
         "免费自动选择",
         "2元自动选择",
         "Proxy",
-        "direct",
-        "Zod自动选择",
-        "Zod美国自动选择"
+        "direct"
       ],
       "default": "Proxy",
       "use_all_providers": true,
