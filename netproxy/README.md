@@ -15,7 +15,7 @@
   - `广告` 组不单独建，广告规则直接 `reject`
   - 手机 `故障转移`（Mihomo fallback）和 `Auto` 组已去掉；相关默认项和成员改为指向 `甲骨文自动选择` 或 `Proxy`；默认出站模式设为 `Proxy`（全局代理）
   - 其余 select / url-test 对应 `selector` / `urltest`，`filter` → `include`，`exclude-filter` → `exclude`
-- 手机 46 条规则映射为 50 条 `route.rules`（含 NetProxy 必需的模式、sniff、DNS 劫持、resolve 规则；`MATCH` → `route.final = 漏网之鱼`）
+- 手机 46 条规则映射为 51 条 `route.rules`（含 NetProxy 必需的模式、sniff、DNS 劫持、resolve 规则；`MATCH` → `route.final = 漏网之鱼`）
 - DNS 使用 NetProxy 默认的 `dns-direct` / `dns-proxy`，`strategy` 设为 `prefer_ipv4`（对应手机 `ipv6: true`）
 - DNS 规则只引用纯域名规则集（`sing/dns-*.json`）；sing-box 1.15 不再允许 DNS 规则引用含 `ip_cidr` 的混合规则集，广告 DNS 拦截使用纯域名的 `geosite/category-ads-all`
 - `http_clients` 的 `s-download` 不设 `detour`，规则集下载走直连（gh-proxy 镜像），避免启动时依赖尚未就绪的代理出站

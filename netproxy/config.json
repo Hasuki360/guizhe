@@ -819,6 +819,11 @@
         "rule_set": "geoip/cn",
         "action": "route",
         "outbound": "direct"
+      },
+      {
+        "clash_mode": "Rule",
+        "action": "route",
+        "outbound": "漏网之鱼"
       }
     ],
     "auto_detect_interface": true,
