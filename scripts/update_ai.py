@@ -62,14 +62,24 @@ def parse_payload(text: str) -> list[str]:
     return out
 
 
-def build_outputs(merged: list[str], counts: dict[str, int]) -> tuple[str, str]:
+def build_outputs(sections: list[tuple[str, list[str]]], counts: dict[str, int]) -> tuple[str, str]:
+    merged = [r for _label, rules in sections for r in rules]
     header = [
         "# 由 scripts/update_ai.py 自动生成：合并 blackmatrix7 的 OpenAI / Gemini / Claude",
         "# 来源: " + " / ".join(f"{k} {v}" for k, v in counts.items()),
         "# 规则数: " + str(len(merged)),
     ]
-    yaml_text = "\n".join(header + ["payload:"] + [f"  - {r}" for r in merged]) + "\n"
-    list_text = "\n".join(header + merged) + "\n"
+    yaml_lines = header + ["payload:"]
+    list_lines = list(header)
+    for label, rules in sections:
+        if not rules:
+            continue
+        yaml_lines.append(f"  # {label}")
+        yaml_lines.extend(f"  - {r}" for r in rules)
+        list_lines.append(f"# {label}")
+        list_lines.extend(rules)
+    yaml_text = "\n".join(yaml_lines) + "\n"
+    list_text = "\n".join(list_lines) + "\n"
     return yaml_text, list_text
 
 
@@ -91,7 +101,7 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             print(f"[warn] git pull 失败，继续用当前工作树: {exc}")
 
-    merged: list[str] = []
+    sections: list[tuple[str, list[str]]] = []
     seen: set[str] = set()
     counts: dict[str, int] = {}
     for label, _path, urls in SOURCES:
@@ -100,20 +110,21 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             print(f"[错误] 拉取/解析 {label} 失败: {exc}")
             return 1
-        added = 0
+        added: list[str] = []
         for rule in rules:
             if rule not in seen:
                 seen.add(rule)
-                merged.append(rule)
-                added += 1
+                added.append(rule)
+        sections.append((label, added))
         counts[label] = len(rules)
-        print(f"[源] {label}: {len(rules)} 条，新增去重后 {added} 条")
+        print(f"[源] {label}: {len(rules)} 条，新增去重后 {len(added)} 条")
 
+    merged = [r for _label, rules in sections for r in rules]
     if not merged:
         print("[错误] 合并结果为空，保留现有文件")
         return 1
 
-    yaml_text, list_text = build_outputs(merged, counts)
+    yaml_text, list_text = build_outputs(sections, counts)
     changed = []
     for path, text in ((OUT_YAML, yaml_text), (OUT_LIST, list_text)):
         old = path.read_text(encoding="utf-8") if path.exists() else None
