@@ -34,13 +34,11 @@ payload:
   # Cloudflare 网络错误日志（NEL）
   - DOMAIN-SUFFIX,nel.cloudflare.com
   
-  # PT tracker 子域直连（网页走 Custom_Proxy）
-  - DOMAIN-SUFFIX,tracker.btschool.club
+  # PT tracker 子域直连（实测可用；同域 tracker 由 BT 客户端进程规则直连）
   - DOMAIN-SUFFIX,tracker.ilolicon.com
   - DOMAIN-SUFFIX,tracker.m-team.cc
   - DOMAIN-SUFFIX,tracker.m-team.io
   - DOMAIN-SUFFIX,bt.pornolab.net
-  - DOMAIN-SUFFIX,tracker.pornolab.net
   - DOMAIN-SUFFIX,tracker.zmpt.cc
   
   # Steam 下载 CDN / 内容服务器
