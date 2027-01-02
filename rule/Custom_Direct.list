@@ -1,28 +1,45 @@
-# linux hub直连
+# LINUX Hub(模型中转站)
 DOMAIN-SUFFIX,hub.oaifree.com
 DOMAIN-SUFFIX,hub.wanai.de
 
-# 规则拉取加速直连
-DOMAIN-SUFFIX,gh-proxy.com
+# LINUX DO 论坛静态资源
+DOMAIN-SUFFIX,ldstatic.com
 
-# 模型下载直连
+# 模型下载
 DOMAIN-SUFFIX,hf-mirror.com
 DOMAIN-SUFFIX,xethub.hf.co
 
-# 搜索 API 直连（magpie 搜索渠道）
+# 沉浸式翻译
+DOMAIN-SUFFIX,immersivetranslate.com
+
+# 代理节点服务器（VLESS）
+DOMAIN-SUFFIX,miyazono-kaori.com
+
+# 搜索 API （magpie 搜索渠道）
 DOMAIN-SUFFIX,api.keenable.ai
 DOMAIN-SUFFIX,api.anysearch.com
 DOMAIN-SUFFIX,api.firecrawl.dev
 
-# M-Team (馒头 PT) 专属直连
+# M-Team (馒头 PT)
 DOMAIN-KEYWORD,m-team
 DOMAIN-SUFFIX,manfuz.co
 DOMAIN-SUFFIX,m-team.cc
 DOMAIN-SUFFIX,m-team.io
 
-# 原版追加
+# PikPak 下载直链（API 走代理，见 Custom_Proxy）
+DOMAIN-KEYWORD,dl-a10b-
+DOMAIN-KEYWORD,dl-z01a-
 
-# Steam 下载 CDN / 内容服务器（大流量直连）
+# 规则拉取加速
+DOMAIN-SUFFIX,gh-proxy.com
+
+# DigiCert 证书校验（OCSP/CRL）
+DOMAIN-SUFFIX,digicert.com
+
+# Cloudflare 网络错误日志（NEL）
+DOMAIN-SUFFIX,nel.cloudflare.com
+
+# Steam 下载 CDN / 内容服务器
 DOMAIN-SUFFIX,steamcdn-a.akamaihd.net
 DOMAIN-SUFFIX,cm.steampowered.com
 DOMAIN-SUFFIX,steamserver.net
@@ -83,25 +100,6 @@ IP-CIDR,205.196.6.0/24,no-resolve
 IP-CIDR,208.64.200.0/22,no-resolve
 IP-CIDR,208.78.164.0/22,no-resolve
 IP-CIDR,205.185.194.0/24,no-resolve
-
-# PikPak 下载直链直连（API 走代理，见 Custom_Proxy）
-DOMAIN-KEYWORD,dl-a10b-
-DOMAIN-KEYWORD,dl-z01a-
-
-# DigiCert 证书校验（OCSP/CRL）
-DOMAIN-SUFFIX,digicert.com
-
-# 沉浸式翻译
-DOMAIN-SUFFIX,immersivetranslate.com
-
-# LINUX DO 论坛静态资源
-DOMAIN-SUFFIX,ldstatic.com
-
-# Cloudflare 网络错误日志（NEL）
-DOMAIN-SUFFIX,nel.cloudflare.com
-
-# 代理节点服务器（VLESS）
-DOMAIN-SUFFIX,miyazono-kaori.com
 
 # >>> sublink 节点直连（自动生成）>>>
 DOMAIN-SUFFIX,131497.xyz
