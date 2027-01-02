@@ -3,14 +3,16 @@
   "rules": [
     {
       "domain_suffix": [
-        "shuzijumin.com",
         "hanime1.me",
-        "zzzcoding.org",
-        "api.tavily.com",
         "cospuri.com",
         "fantia.jp",
+        "shuzijumin.com",
+        "teleapi.top",
+        "zzzcoding.org",
+        "api.tavily.com",
         "zodacc.com",
         "kitty.fo",
+        "tohno-0.top",
         "rousi.pro",
         "btschool.club",
         "zmpt.cc",
@@ -22,8 +24,6 @@
         "pikpak.io",
         "pickpackapp.com",
         "challenges.cloudflare.com",
-        "teleapi.top",
-        "tohno-0.top",
         "adblockplus.org"
       ]
     }
