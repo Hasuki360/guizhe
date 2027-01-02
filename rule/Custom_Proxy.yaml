@@ -1,21 +1,27 @@
 payload:
-  # 常用  
-  - DOMAIN-SUFFIX,shuzijumin.com
-  - DOMAIN-SUFFIX,hanime1.me  
+  # 色色
+  - DOMAIN-SUFFIX,hanime1.me    
+  - DOMAIN-SUFFIX,cospuri.com
+  - DOMAIN-SUFFIX,fantia.jp
 
+  # 数字居民论坛
+  - DOMAIN-SUFFIX,shuzijumin.com
+  
+  # AI API 中转站（虾蹬验真）
+  - DOMAIN-SUFFIX,teleapi.top
+  
   # AI API 中转（zzzcoding，域名待解析，先按代理）
   - DOMAIN-SUFFIX,zzzcoding.org
   
   # 搜索 API（直连不稳，走代理）
   - DOMAIN-SUFFIX,api.tavily.com
 
-  # 色色
-  - DOMAIN-SUFFIX,cospuri.com
-  - DOMAIN-SUFFIX,fantia.jp
-
-  # 代理网站
+  # 节点订阅网站
   - DOMAIN-SUFFIX,zodacc.com
   - DOMAIN-SUFFIX,kitty.fo  
+  
+  # 免费节点订阅地址
+  - DOMAIN-SUFFIX,tohno-0.top
   
   # PT Tracker
   - DOMAIN-SUFFIX,rousi.pro
@@ -35,12 +41,6 @@ payload:
 
   # Cloudflare Turnstile 人机验证
   - DOMAIN-SUFFIX,challenges.cloudflare.com
-
-  # AI API 中转站（虾蹬验真）
-  - DOMAIN-SUFFIX,teleapi.top
-
-  # 免费节点订阅地址
-  - DOMAIN-SUFFIX,tohno-0.top
 
   # Adblock Plus / EasyList 过滤规则
   - DOMAIN-SUFFIX,adblockplus.org
