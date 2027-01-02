@@ -22,9 +22,20 @@ DOMAIN-SUFFIX,kitty.fo
 # 免费节点订阅地址
 DOMAIN-SUFFIX,tohno-0.top
 
-# PT Tracker
-DOMAIN-SUFFIX,rousi.pro
+# PT 站网页（截图 8 站，走代理）
 DOMAIN-SUFFIX,btschool.club
+DOMAIN-SUFFIX,ilolicon.com
+DOMAIN-SUFFIX,kamept.com
+DOMAIN-SUFFIX,m-team.cc
+DOMAIN-SUFFIX,m-team.io
+DOMAIN-SUFFIX,manfuz.co
+DOMAIN-SUFFIX,pornolab.net
+DOMAIN-SUFFIX,pornolab.org
+DOMAIN-SUFFIX,pornolab.biz
+DOMAIN-SUFFIX,pttime.org
+DOMAIN-SUFFIX,pttime.top
+DOMAIN-SUFFIX,rousi.pro
+DOMAIN-SUFFIX,rousi.zip
 DOMAIN-SUFFIX,zmpt.cc
 
 # 特摄 / 影视资源

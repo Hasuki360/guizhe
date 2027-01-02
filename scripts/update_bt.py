@@ -77,7 +77,6 @@ DEFAULT_MANUAL = [
     "DOMAIN-SUFFIX,torrentzilla.org",
     "DOMAIN-SUFFIX,bt-club.ws",
     "DOMAIN,opentracker.i2p.rocks",
-    "DOMAIN-SUFFIX,kamept.com",
     "DOMAIN-SUFFIX,mikanime.tv",
     "IP-CIDR,163.172.29.130/32,no-resolve",
     "IP-CIDR,95.107.48.115/32,no-resolve",
